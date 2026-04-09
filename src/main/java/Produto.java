@@ -1,19 +1,19 @@
 public class Produto {
     private String nome;
-    private float preco;
+    private double preco; 
     private int estoque;
 
-    public Produto(String n, float p, int e) {
+    public Produto(String n, double p, int e) { 
         this.nome = n;
-        setPreco(p); // Usa o setter para validar o preço inicial
-        setEstoque(e); // Usa o setter para validar o estoque inicial
+        setPreco(p);
+        setEstoque(e);
     }
-
-    // --- GETTERS E SETTERS (Missão 1) ---
-    public String getNome() { return nome; }
     
-    public float getPreco() { return preco; }
-    public void setPreco(float preco) {
+    public String getNome() {return this.nome;}    
+    public void setNome(String nome) { this.nome = nome; }
+
+    public double getPreco() { return preco; }
+    public void setPreco(double preco) { 
         if (preco >= 0) {
             this.preco = preco;
         } else {
@@ -30,19 +30,13 @@ public class Produto {
         }
     }
 
-    // --- MÉTODOS DE NEGÓCIO ---
-    public void adicionarEstoque(int qtd) {
-        if (qtd > 0) {
-            this.estoque += qtd;
-        }
-    }
-
     public void vender(int qtd) {
         if (qtd > 0 && qtd <= this.estoque) {
             this.estoque -= qtd;
-            System.out.println("Venda de " + qtd + " unidades de " + nome + " realizada.");
+            System.out.println("Venda realizada.");
         } else {
-            System.out.println("Erro: Estoque insuficiente ou quantidade inválida para " + nome);
+            System.out.println("Erro no estoque!");
         }
-    }
+    }    
+    
 }
